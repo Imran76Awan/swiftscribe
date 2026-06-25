@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftScribe — Unlimited Audio & Video Transcription</title>
+  <meta name="description" content="Convert audio and video to accurate text in seconds. 99.8% accuracy, 98+ languages, unlimited transcriptions." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ───────── NAVBAR ───────── -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">SwiftScribe</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#" class="btn-ghost">Log In</a>
+        <a href="#" class="btn-primary">Sign Up Free</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" class="btn-primary">Sign Up Free</a>
+    </div>
+  </nav>
+
+  <!-- ───────── HERO ───────── -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="badge">🎉 <span>44,578,489 hours transcribed and counting</span></div>
+      <h1>Unlimited Audio &amp; Video<br /><span class="gradient-text">Transcription</span></h1>
+      <p class="hero-sub">Convert audio and video to accurate text in seconds.<br />Powered by AI — 99.8% accuracy across 98+ languages.</p>
+
+      <div class="hero-cta">
+        <a href="#upload" class="btn-primary btn-lg">Start Transcribing Free</a>
+        <p class="cta-note">3 free transcripts daily · No credit card required</p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">99.8%</span><span class="stat-label">Accuracy</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">98+</span><span class="stat-label">Languages</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">10hr</span><span class="stat-label">Max Upload</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Minutes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── UPLOAD TOOL ───────── -->
+  <section class="upload-section" id="upload">
+    <div class="container">
+      <div class="upload-card">
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-icon">🎙️</div>
+          <p class="upload-title">Drop your file here</p>
+          <p class="upload-sub">or <label class="upload-link" for="fileInput">browse to upload</label></p>
+          <input type="file" id="fileInput" accept="audio/*,video/*" hidden />
+          <p class="upload-formats">MP3 · MP4 · M4A · MOV · AAC · WAV · OGG · WMA · WMV</p>
+        </div>
+
+        <div class="upload-options">
+          <div class="option-group">
+            <label>Language</label>
+            <select id="langSelect">
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="it">Italian</option>
+              <option value="pt">Portuguese</option>
+              <option value="zh">Chinese</option>
+              <option value="ja">Japanese</option>
+              <option value="ko">Korean</option>
+              <option value="ar">Arabic</option>
+              <option value="hi">Hindi</option>
+              <option value="ru">Russian</option>
+            </select>
+          </div>
+
+          <div class="option-group">
+            <label>Transcription Mode</label>
+            <div class="mode-pills">
+              <button class="mode-pill" data-mode="cheetah">
+                <span class="mode-emoji">🐆</span>
+                <span class="mode-name">Cheetah</span>
+                <span class="mode-desc">Fastest</span>
+              </button>
+              <button class="mode-pill active" data-mode="dolphin">
+                <span class="mode-emoji">🐬</span>
+                <span class="mode-name">Dolphin</span>
+                <span class="mode-desc">Balanced</span>
+              </button>
+              <button class="mode-pill" data-mode="whale">
+                <span class="mode-emoji">🐋</span>
+                <span class="mode-name">Whale</span>
+                <span class="mode-desc">Most Accurate</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="option-toggles">
+            <label class="toggle-item">
+              <input type="checkbox" id="speakerToggle" />
+              <span class="toggle-switch"></span>
+              <span>Speaker Recognition</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="translateToggle" />
+              <span class="toggle-switch"></span>
+              <span>Translate to English</span>
+            </label>
+          </div>
+
+          <button class="btn-primary btn-lg btn-full" id="transcribeBtn">
+            Transcribe Now →
+          </button>
+        </div>
+
+        <!-- Progress / Result State -->
+        <div class="upload-result" id="uploadResult" style="display:none;">
+          <div class="result-icon">✅</div>
+          <p class="result-title">Transcription Complete!</p>
+          <p class="result-sub">Sign up to download your transcript in DOCX, PDF, TXT, SRT, or VTT format.</p>
+          <a href="#" class="btn-primary">Download Transcript</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── FEATURES ───────── -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Everything you need to <span class="gradient-text">transcribe at scale</span></h2>
+        <p>Professional-grade transcription powered by OpenAI Whisper technology</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>99.8% Accuracy</h3>
+          <p>Industry-leading accuracy powered by the latest AI models, even with background noise and accents.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>98+ Languages</h3>
+          <p>Transcribe and translate in over 98 languages with native-level accuracy and dialect support.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⏱️</div>
+          <h3>10-Hour Uploads</h3>
+          <p>Upload files up to 10 hours long. Perfect for lectures, interviews, and long-form content.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">♾️</div>
+          <h3>Unlimited Minutes</h3>
+          <p>No caps, no throttling. Transcribe as much content as you need on the unlimited plan.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎤</div>
+          <h3>Speaker Recognition</h3>
+          <p>Automatically identify and label different speakers in multi-person recordings.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Private &amp; Secure</h3>
+          <p>End-to-end encryption. Your files are processed securely and never used for training.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>GPU-Powered</h3>
+          <p>Lightning-fast processing with dedicated GPU infrastructure — results in seconds, not minutes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📄</div>
+          <h3>Export Anywhere</h3>
+          <p>Download in DOCX, PDF, TXT, SRT, or VTT — ready to use in any workflow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── PRICING ───────── -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <h2>Simple, <span class="gradient-text">transparent pricing</span></h2>
+        <p>Start free, upgrade when you're ready. Cancel anytime.</p>
+      </div>
+
+      <div class="pricing-toggle">
+        <span class="toggle-label">Monthly</span>
+        <label class="billing-toggle">
+          <input type="checkbox" id="billingToggle" checked />
+          <span class="billing-slider"></span>
+        </label>
+        <span class="toggle-label">Yearly <span class="save-badge">Save 50%</span></span>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Free -->
+        <div class="pricing-card">
+          <div class="plan-name">Free</div>
+          <div class="plan-price">
+            <span class="price-amount">$0</span>
+            <span class="price-period">forever</span>
+          </div>
+          <ul class="plan-features">
+            <li>✅ 3 transcripts per day</li>
+            <li>✅ 30-minute file uploads</li>
+            <li>✅ 98+ languages</li>
+            <li>✅ DOCX &amp; TXT export</li>
+            <li>⬜ Speaker recognition</li>
+            <li>⬜ Unlimited minutes</li>
+            <li>⬜ Priority processing</li>
+          </ul>
+          <a href="#" class="btn-outline btn-full">Get Started Free</a>
+        </div>
+
+        <!-- Unlimited -->
+        <div class="pricing-card pricing-card--featured">
+          <div class="plan-badge">Most Popular</div>
+          <div class="plan-name">Unlimited</div>
+          <div class="plan-price">
+            <span class="price-amount" id="priceAmount">$10</span>
+            <span class="price-period">/month</span>
+          </div>
+          <p class="plan-billing" id="planBilling">Billed yearly — save $120/yr</p>
+          <ul class="plan-features">
+            <li>✅ Unlimited transcriptions</li>
+            <li>✅ 10-hour file uploads</li>
+            <li>✅ 50 concurrent files</li>
+            <li>✅ 98+ languages</li>
+            <li>✅ All export formats</li>
+            <li>✅ Speaker recognition</li>
+            <li>✅ Highest priority queue</li>
+          </ul>
+          <a href="#" class="btn-primary btn-full">Start 7-Day Free Trial</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── TESTIMONIALS ───────── -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2>Loved by <span class="gradient-text">professionals worldwide</span></h2>
+        <p>Join thousands of researchers, journalists, and creators</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"SwiftScribe has completely changed how I handle interviews. The accuracy with Australian accents is remarkable — better than any other tool I've tried."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">GP</div>
+            <div>
+              <strong>Gerardo Poli</strong>
+              <span>Journalist, Australia</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"I tested it against a professional human transcriptionist — SwiftScribe was more accurate and 100x faster. It's now an essential part of my research workflow."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">TH</div>
+            <div>
+              <strong>Dr. Ted Hildebrandt</strong>
+              <span>Professor, United States</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Offers the best transcription results of any AI tool we've tested. The multi-language support is extraordinary — we use it across five different markets."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">01</div>
+            <div>
+              <strong>01net Magazine</strong>
+              <span>Tech Review, France</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Handles multiple accents from one recording without missing a beat. I've transcribed hours of multilingual content — all perfectly labeled by speaker."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">KL</div>
+            <div>
+              <strong>Kevin L.</strong>
+              <span>Content Creator</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"I save hours every week. What used to take me an entire afternoon now takes two minutes. The subtitle export in SRT format is perfect for my YouTube videos."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SR</div>
+            <div>
+              <strong>Sarah R.</strong>
+              <span>YouTuber &amp; Educator</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The speaker recognition feature alone is worth the subscription. I run 10+ interviews a week and now have perfectly formatted transcripts in seconds."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MK</div>
+            <div>
+              <strong>Marcus K.</strong>
+              <span>Podcast Producer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── FAQ ───────── -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Frequently asked <span class="gradient-text">questions</span></h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">What is SwiftScribe?</button>
+          <div class="faq-answer">
+            <p>SwiftScribe is an AI-powered audio and video transcription service. You upload a file, and our system converts the spoken content into accurate, formatted text — in seconds.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is it really free?</button>
+          <div class="faq-answer">
+            <p>Yes! The free plan gives you 3 transcripts per day with no credit card required. You can upgrade to Unlimited at any time for unlimited transcriptions and longer uploads.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What file formats are supported?</button>
+          <div class="faq-answer">
+            <p>We support all common audio and video formats including MP3, MP4, M4A, MOV, AAC, WAV, OGG, OPUS, MPEG, WMA, and WMV.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How accurate is the transcription?</button>
+          <div class="faq-answer">
+            <p>Our AI achieves 99.8% accuracy on clear recordings. Accuracy varies with background noise and heavy accents, but our Whale mode uses extra processing passes to maximise accuracy for difficult recordings.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How many languages are supported?</button>
+          <div class="faq-answer">
+            <p>We support transcription in 98+ languages and translation into 130+ languages. Our AI automatically detects the language if you leave the setting on "Auto Detect".</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is my data private and secure?</button>
+          <div class="faq-answer">
+            <p>Absolutely. Your files are encrypted in transit and at rest. We never use your files to train our AI models. Uploaded files are automatically deleted after processing.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What export formats are available?</button>
+          <div class="faq-answer">
+            <p>You can export transcripts as DOCX (Word), PDF, TXT (plain text), SRT (subtitles), and VTT (web subtitles). All formats are available on the Unlimited plan; DOCX and TXT on the Free plan.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I cancel my subscription?</button>
+          <div class="faq-answer">
+            <p>Yes, you can cancel at any time from your account settings. If you cancel, you keep access until the end of your billing period. No questions asked.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What is speaker recognition?</button>
+          <div class="faq-answer">
+            <p>Speaker recognition (diarisation) automatically detects different voices in a recording and labels them — e.g. "Speaker 1:", "Speaker 2:". It's ideal for interviews, meetings, and podcasts.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How long can uploaded files be?</button>
+          <div class="faq-answer">
+            <p>Free plan supports uploads up to 30 minutes. Unlimited plan supports files up to 10 hours long, with up to 50 files processed concurrently.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── FINAL CTA ───────── -->
+  <section class="cta-banner">
+    <div class="container cta-banner-inner">
+      <h2>Ready to transcribe faster?</h2>
+      <p>Join over 1 million users. Start with 3 free transcripts today — no credit card required.</p>
+      <a href="#upload" class="btn-white btn-lg">Start Transcribing Free →</a>
+    </div>
+  </section>
+
+  <!-- ───────── FOOTER ───────── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">SwiftScribe</span>
+        </a>
+        <p>AI-powered transcription for everyone.<br />Fast, accurate, and secure.</p>
+        <p class="footer-copy">©2026 SwiftScribe. All rights reserved.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="#">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Tools</h4>
+          <a href="#">MP3 Transcription</a>
+          <a href="#">MP4 Transcription</a>
+          <a href="#">Subtitle Generator</a>
+          <a href="#">Audio to Text</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
