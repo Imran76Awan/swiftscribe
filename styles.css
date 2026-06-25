@@ -777,3 +777,190 @@ img { max-width: 100%; display: block; }
   .stat { padding: 8px 12px; }
   .stat-divider { display: none; }
 }
+
+/* ─── Modal ──────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--bg);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  transform: translateY(16px);
+  transition: transform .25s;
+  box-shadow: 0 24px 64px rgba(0,0,0,.18);
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s;
+}
+.modal-close:hover { background: var(--bg-soft); color: var(--text); }
+
+.modal-tabs {
+  display: flex;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 28px;
+}
+.modal-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color .15s, border-color .15s;
+}
+.modal-tab.active { color: var(--purple); border-bottom-color: var(--purple); }
+
+.modal-form h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; }
+.modal-sub { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 24px; }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  position: relative;
+}
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.form-group input {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.form-group input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(124,58,237,.1);
+}
+.form-group input.error { border-color: #ef4444; }
+
+.form-link {
+  font-size: 0.82rem;
+  color: var(--purple);
+  font-weight: 500;
+  text-align: right;
+  display: block;
+  margin-top: 2px;
+}
+.form-link:hover { text-decoration: underline; }
+
+.modal-switch {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 14px;
+}
+.modal-legal {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.hidden { display: none !important; }
+
+.modal-success {
+  text-align: center;
+  padding: 12px 0;
+}
+.success-icon { font-size: 3.5rem; margin-bottom: 16px; }
+.modal-success h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
+.modal-success p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6; }
+
+/* ─── Toast ──────────────────────────────────────────────── */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--text);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(120%);
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: all;
+  max-width: 280px;
+}
+.toast.show { transform: translateX(0); }
+.toast.toast--success { background: #059669; }
+.toast.toast--info { background: var(--purple); }
+
+/* ─── Progress bar (transcribe button) ───────────────────── */
+.btn-progress {
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
+}
+.btn-progress::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0%;
+  background: rgba(255,255,255,.25);
+  transition: width 2s linear;
+}
+.btn-progress.running::after { width: 100%; }
